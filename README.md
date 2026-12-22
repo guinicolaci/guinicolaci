@@ -2,8 +2,6 @@
 
 Software Engineer at <a href="https://automatearmy.com"><img src="./assets/automate-army.svg" width="38" align="absmiddle" alt="Automate Army" /></a> **[Automate Army](https://automatearmy.com)** (USA, remote from Brazil).
 
-Building web applications, Windows desktop tools, e-commerce solutions, and AI automations.
-
 **[guinicolaci.com](https://www.guinicolaci.com)** · **[LinkedIn](https://www.linkedin.com/in/guilhermenicolaci)** · **[contato@guinicolaci.com](mailto:contato@guinicolaci.com)**
 
 ---
