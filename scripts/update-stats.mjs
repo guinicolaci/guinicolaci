@@ -4,7 +4,6 @@ import path from "node:path";
 const USERNAME = process.env.GITHUB_USERNAME || "guinicolaci";
 const HAS_CUSTOM_TOKEN = Boolean(process.env.GH_STATS_TOKEN);
 const TOKEN = process.env.GH_STATS_TOKEN || process.env.GITHUB_TOKEN;
-const LOCAL_JSON = process.env.LOCAL_GRAPHQL_JSON || "";
 
 const DARK_COLORS = {
   TypeScript: "#3178C6",
@@ -52,24 +51,8 @@ function escapeXml(str) {
     .replaceAll('"', "&quot;");
 }
 
-function readJsonSmart(filePath) {
-  const buf = fs.readFileSync(filePath);
-  const str =
-    buf[0] === 0xff && buf[1] === 0xfe
-      ? buf.toString("utf16le").replace(/^\uFEFF/, "")
-      : buf.toString("utf8").replace(/^\uFEFF/, "");
-  return JSON.parse(str);
-}
-
 async function fetchAccountData() {
-  if (LOCAL_JSON) {
-    const json = readJsonSmart(LOCAL_JSON);
-    return { account: json.data.viewer || json.data.user, includesPrivate: true };
-  }
-
-  if (!TOKEN) {
-    throw new Error("Missing GH_STATS_TOKEN or GITHUB_TOKEN");
-  }
+  if (!TOKEN) throw new Error("Missing GH_STATS_TOKEN or GITHUB_TOKEN");
 
   const rootField = HAS_CUSTOM_TOKEN ? "viewer" : `user(login: "${USERNAME}")`;
   const query = `
@@ -83,19 +66,10 @@ async function fetchAccountData() {
           restrictedContributionsCount
           contributionCalendar {
             totalContributions
-            weeks {
-              contributionDays {
-                contributionCount
-                contributionLevel
-                date
-              }
-            }
           }
         }
         repositories(first: 100, ownerAffiliations: OWNER, isFork: false) {
           nodes {
-            name
-            isPrivate
             languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {
               edges {
                 size
@@ -120,17 +94,11 @@ async function fetchAccountData() {
     body: JSON.stringify({ query }),
   });
 
-  if (!res.ok) {
-    throw new Error(`GitHub GraphQL error: ${res.status} ${await res.text()}`);
-  }
-
+  if (!res.ok) throw new Error(`GitHub GraphQL error: ${res.status} ${await res.text()}`);
   const json = await res.json();
-  if (json.errors?.length) {
-    throw new Error(`GraphQL errors: ${JSON.stringify(json.errors)}`);
-  }
+  if (json.errors?.length) throw new Error(`GraphQL errors: ${JSON.stringify(json.errors)}`);
 
-  const account = HAS_CUSTOM_TOKEN ? json.data.viewer : json.data.user;
-  return { account, includesPrivate: HAS_CUSTOM_TOKEN };
+  return HAS_CUSTOM_TOKEN ? json.data.viewer : json.data.user;
 }
 
 function buildLanguagesSvg({ languages, totalContributions, mode }) {
@@ -195,89 +163,11 @@ ${legendItems}
 `;
 }
 
-function buildIsometric3DSvg({ weeks, mode }) {
-  const isDark = mode === "dark";
-  const sliceWeeks = weeks.slice(-34);
-  const shapes = [];
-
-  for (let c = 0; c < sliceWeeks.length; c++) {
-    const days = sliceWeeks[c].contributionDays || [];
-    for (let r = 0; r < days.length; r++) {
-      const count = days[r].contributionCount || 0;
-      const level = days[r].contributionLevel;
-
-      const cx = 86 + c * 19.2 + r * 12.2;
-      const cy = 146 - c * 2.15 + r * 7.8;
-      const h = count === 0 ? 2.2 : Math.min(58, 7 + Math.pow(count, 0.78) * 5.2);
-
-      let top, left, right;
-      if (isDark) {
-        top = "#1d232d"; left = "#141920"; right = "#10141b";
-        if (level === "FIRST_QUARTILE") {
-          top = "#2e3744"; left = "#222933"; right = "#1b212a";
-        } else if (level === "SECOND_QUARTILE") {
-          top = "#495668"; left = "#353f4d"; right = "#2a333f";
-        } else if (level === "THIRD_QUARTILE") {
-          top = "#72849d"; left = "#526075"; right = "#3f4b5c";
-        } else if (level === "FOURTH_QUARTILE") {
-          top = "#8ab4ff"; left = "#5b86d6"; right = "#4367ad";
-        }
-      } else {
-        top = "#ebedf0"; left = "#d8dce2"; right = "#c8ced6";
-        if (level === "FIRST_QUARTILE") {
-          top = "#cbd5e1"; left = "#aebbc9"; right = "#94a3b8";
-        } else if (level === "SECOND_QUARTILE") {
-          top = "#94a3b8"; left = "#7b8ba1"; right = "#64748b";
-        } else if (level === "THIRD_QUARTILE") {
-          top = "#64748b"; left = "#4e5d73"; right = "#3d4b5e";
-        } else if (level === "FOURTH_QUARTILE") {
-          top = "#5b8def"; left = "#3b6fd8"; right = "#2955b3";
-        }
-      }
-
-      const hw = 7.4;
-      const hh = 3.9;
-      const pTop = [
-        [cx, cy - h - hh],
-        [cx + hw, cy - h],
-        [cx, cy - h + hh],
-        [cx - hw, cy - h],
-      ];
-      const pLeft = [
-        [cx - hw, cy - h],
-        [cx, cy - h + hh],
-        [cx, cy + hh],
-        [cx - hw, cy],
-      ];
-      const pRight = [
-        [cx + hw, cy - h],
-        [cx + hw, cy],
-        [cx, cy + hh],
-        [cx, cy - h + hh],
-      ];
-      const fmt = (pts) => pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
-      shapes.push(
-        `  <g><polygon points="${fmt(pLeft)}" fill="${left}" /><polygon points="${fmt(pRight)}" fill="${right}" /><polygon points="${fmt(pTop)}" fill="${top}" /></g>`
-      );
-    }
-  }
-
-  return `<svg width="840" height="196" viewBox="0 0 840 196" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D isometric contribution relief">
-  <style>
-    .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; }
-  </style>
-  <text x="0" y="14" fill="${isDark ? "#7D8590" : "#656D76"}" font-size="11.5" class="mono">Contributions · 3D relief (last 8 months)</text>
-${shapes.join("\n")}
-</svg>
-`;
-}
-
 async function main() {
-  const { account, includesPrivate } = await fetchAccountData();
+  const account = await fetchAccountData();
   const cc = account.contributionsCollection;
-  const calendar = cc.contributionCalendar;
   const totalContributions =
-    calendar?.totalContributions ||
+    cc.contributionCalendar?.totalContributions ||
     (cc.totalCommitContributions || 0) +
       (cc.totalPullRequestContributions || 0) +
       (cc.totalIssueContributions || 0) +
@@ -285,13 +175,11 @@ async function main() {
       (cc.restrictedContributionsCount || 0);
 
   const assetsDir = path.resolve(process.cwd(), "assets");
-  const hasExisting = fs.existsSync(path.join(assetsDir, "contrib-3d-dark.svg"));
+  const hasExisting = fs.existsSync(path.join(assetsDir, "languages-dark.svg"));
 
-  // Prevent accidentally flattening private-work 3D towers when GH_STATS_TOKEN isn't configured yet
-  if (!includesPrivate && hasExisting && totalContributions < 100) {
-    console.log(
-      "Skipping overwrite: GH_STATS_TOKEN secret not set (default token only sees public activity). Add GH_STATS_TOKEN in repo Secrets to auto-refresh private + public stats daily."
-    );
+  // Preserve full private+public language distribution until GH_STATS_TOKEN is configured
+  if (!HAS_CUSTOM_TOKEN && hasExisting) {
+    console.log("Skipping language overwrite without GH_STATS_TOKEN so private repo languages stay preserved.");
     return;
   }
 
@@ -317,7 +205,6 @@ async function main() {
     lightColor: LIGHT_COLORS[name] || FALLBACK_LIGHT[idx % FALLBACK_LIGHT.length],
   }));
 
-  fs.mkdirSync(assetsDir, { recursive: true });
   fs.writeFileSync(
     path.join(assetsDir, "languages-dark.svg"),
     buildLanguagesSvg({ languages, totalContributions, mode: "dark" })
@@ -326,20 +213,8 @@ async function main() {
     path.join(assetsDir, "languages-light.svg"),
     buildLanguagesSvg({ languages, totalContributions, mode: "light" })
   );
-  fs.writeFileSync(
-    path.join(assetsDir, "contrib-3d-dark.svg"),
-    buildIsometric3DSvg({ weeks: calendar.weeks, mode: "dark" })
-  );
-  fs.writeFileSync(
-    path.join(assetsDir, "contrib-3d-light.svg"),
-    buildIsometric3DSvg({ weeks: calendar.weeks, mode: "light" })
-  );
 
-  console.log(
-    "Updated SVGs:",
-    languages.map((l) => `${l.name} ${l.pct.toFixed(1)}%`).join(", "),
-    `| ${totalContributions} contributions`
-  );
+  console.log("Updated languages SVGs:", languages.map((l) => `${l.name} ${l.pct.toFixed(1)}%`).join(", "));
 }
 
 main().catch((err) => {

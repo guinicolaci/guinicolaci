@@ -1,4 +1,4 @@
-name: Update Profile Stats & 3D Relief
+name: Update Profile Languages & Contribution Snake
 
 on:
   schedule:
@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 jobs:
-  update-stats:
+  update-profile:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout profile repository
@@ -20,21 +20,30 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Regenerate Most Used Languages and 3D Contribution SVGs
+      - name: Regenerate Most Used Languages SVGs
         env:
           GITHUB_USERNAME: guinicolaci
           GH_STATS_TOKEN: ${{ secrets.GH_STATS_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/update-stats.mjs
 
+      - name: Generate monochrome contribution snake (dark & light)
+        uses: Platane/snk@v3
+        with:
+          github_user_name: guinicolaci
+          github_token: ${{ secrets.GH_STATS_TOKEN || github.token }}
+          outputs: |
+            assets/snake-dark.svg?color_snake=#7BA8FF&color_dots=#161b22,#272e38,#444d59,#768390,#adbac7
+            assets/snake-light.svg?color_snake=#3b73e6&color_dots=#ebedf0,#cbd5e1,#94a3b8,#64748b,#334155
+
       - name: Commit updated SVGs if changed
         run: |
-          if git diff --quiet assets/; then
+          if git diff --quiet assets/ && [ -z "$(git status --porcelain assets/)" ]; then
             echo "No changes to commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/languages-dark.svg assets/languages-light.svg assets/contrib-3d-dark.svg assets/contrib-3d-light.svg
-          git commit -m "chore: refresh GitHub languages and 3D contribution relief"
+          git add assets/languages-dark.svg assets/languages-light.svg assets/snake-dark.svg assets/snake-light.svg
+          git commit -m "chore: refresh GitHub languages and contribution snake"
           git push

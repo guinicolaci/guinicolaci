@@ -1,6 +1,6 @@
-### Guilherme Nicolaci
+## Guilherme Nicolaci
 
-Software Engineer at <a href="https://automatearmy.com"><img src="./assets/automate-army.svg" width="30" align="absmiddle" alt="Automate Army" /></a> **[Automate Army](https://automatearmy.com)** (USA, remote from Brazil).
+Software Engineer at <a href="https://automatearmy.com"><img src="./assets/automate-army.svg" width="38" align="absmiddle" alt="Automate Army" /></a> **[Automate Army](https://automatearmy.com)** (USA, remote from Brazil).
 
 Building web applications, Windows desktop tools, e-commerce solutions, and AI automations.
 
@@ -18,8 +18,8 @@ Building web applications, Windows desktop tools, e-commerce solutions, and AI a
 
 <p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/contrib-3d-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/contrib-3d-light.svg" />
-    <img alt="3D isometric contribution relief" src="./assets/contrib-3d-dark.svg" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/snake-light.svg" />
+    <img alt="GitHub contribution snake" src="./assets/snake-dark.svg" width="100%" />
   </picture>
 </p>
