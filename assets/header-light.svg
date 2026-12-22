@@ -1,0 +1,134 @@
+<svg width="840" height="214" viewBox="0 0 840 214" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Guilherme Nicolaci — Software Engineer at Automate Army">
+  <defs>
+    <linearGradient id="bgGradL" x1="0" y1="0" x2="840" y2="214" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#F6F8FC" />
+    </linearGradient>
+    <radialGradient id="navyGlowL" cx="82%" cy="32%" r="62%">
+      <stop offset="0%" stop-color="#7BA8FF" stop-opacity="0.16" />
+      <stop offset="55%" stop-color="#7BA8FF" stop-opacity="0.05" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="coralGlowL" cx="92%" cy="76%" r="36%">
+      <stop offset="0%" stop-color="#FF5D52" stop-opacity="0.09" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="dotGridL" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="0.85" fill="#1F2937" fill-opacity="0.08" />
+    </pattern>
+    <radialGradient id="gridFadeL" cx="76%" cy="40%" r="68%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </radialGradient>
+    <mask id="dotMaskL">
+      <rect width="840" height="214" fill="url(#gridFadeL)" />
+    </mask>
+    <mask id="aaWingCutoutL">
+      <rect x="0" y="0" width="100" height="44" fill="#FFFFFF" />
+      <circle cx="50" cy="22" r="22.5" fill="#000000" />
+    </mask>
+    <linearGradient id="topSweepL" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4A82F5" stop-opacity="0" />
+      <stop offset="45%" stop-color="#4A82F5" stop-opacity="0.55" />
+      <stop offset="65%" stop-color="#FF5D52" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#FF5D52" stop-opacity="0" />
+    </linearGradient>
+    <clipPath id="cardClipL">
+      <rect x="0.5" y="0.5" width="839" height="213" rx="14" />
+    </clipPath>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; }
+      .cursor { animation: blink 1.15s steps(1, end) infinite; }
+      .pulse-ring {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: pulse 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      }
+      .sweep { animation: sweep 8s ease-in-out infinite; }
+      .float-badge { animation: floatY 5.5s ease-in-out infinite; }
+      .orbit-dot {
+        transform-origin: 690px 107px;
+        animation: spin 18s linear infinite;
+      }
+      @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+      @keyframes pulse {
+        0% { transform: scale(1); opacity: 0.7; }
+        70%, 100% { transform: scale(2.5); opacity: 0; }
+      }
+      @keyframes sweep {
+        0% { transform: translateX(-280px); opacity: 0; }
+        15% { opacity: 1; }
+        85% { opacity: 1; }
+        100% { transform: translateX(880px); opacity: 0; }
+      }
+      @keyframes floatY {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-3px); }
+      }
+      @keyframes spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .cursor, .pulse-ring, .sweep, .float-badge, .orbit-dot { animation: none !important; }
+      }
+    </style>
+  </defs>
+
+  <g clip-path="url(#cardClipL)">
+    <rect width="840" height="214" fill="url(#bgGradL)" />
+    <rect width="840" height="214" fill="url(#navyGlowL)" />
+    <rect width="840" height="214" fill="url(#coralGlowL)" />
+    <rect width="840" height="214" fill="url(#dotGridL)" mask="url(#dotMaskL)" />
+
+    <circle cx="690" cy="107" r="108" stroke="#4A82F5" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="3 5" />
+    <circle cx="690" cy="107" r="154" stroke="#4A82F5" stroke-opacity="0.09" stroke-width="1" />
+    <g class="orbit-dot">
+      <circle cx="690" cy="-1" r="2.5" fill="#4A82F5" fill-opacity="0.8" />
+    </g>
+
+    <rect class="sweep" x="0" y="0" width="260" height="1.5" fill="url(#topSweepL)" />
+  </g>
+  <rect x="0.5" y="0.5" width="839" height="213" rx="14" stroke="#D0D7DE" />
+
+  <g>
+    <circle class="pulse-ring" cx="38" cy="37" r="3.5" fill="#16A34A" />
+    <circle cx="38" cy="37" r="3.5" fill="#16A34A" />
+    <text x="52" y="41" fill="#57606A" font-size="11" letter-spacing="1.1" class="mono">GUINICOLACI  //  SÃO PAULO, BRAZIL</text>
+  </g>
+
+  <g>
+    <text x="34" y="92" fill="#1F2328" font-size="32" font-weight="600" letter-spacing="-0.7" class="sans">Guilherme Nicolaci<tspan class="cursor" fill="#4A82F5" font-weight="400">_</tspan></text>
+    <text x="34" y="122" fill="#57606A" font-size="14" font-weight="400" class="sans">Full-stack software engineer building web applications,</text>
+    <text x="34" y="143" fill="#57606A" font-size="14" font-weight="400" class="sans">Windows desktop tools, e-commerce, and AI automations.</text>
+  </g>
+
+  <g>
+    <line x1="34" y1="166" x2="528" y2="166" stroke="#E5E9F0" />
+    <text x="34" y="188" fill="#656D76" font-size="11" class="mono">
+      <tspan fill="#1F2328">Software Engineer</tspan> (01/2026–Present)  ·  Intern (08/2025–01/2026)  ·  Fatec SP
+    </text>
+  </g>
+
+  <g class="float-badge">
+    <rect x="572" y="34" width="234" height="146" rx="12" fill="#FFFFFF" fill-opacity="0.92" stroke="#D0D7DE" />
+
+    <text x="689" y="56" fill="#656D76" font-size="9.5" letter-spacing="1.4" text-anchor="middle" class="mono">CURRENTLY AT</text>
+
+    <g transform="translate(639, 69)">
+      <g mask="url(#aaWingCutoutL)">
+        <path d="M4 7 H36 V19.5 H9.5 Q7.8 19.5 7 17.8 L2.4 9.4 Q1.6 7 4 7 Z" fill="#FF5D52" />
+        <path d="M10.5 23.5 H36 V36 H16 Q14.2 36 13.4 34.4 L8.8 26 Q8 23.5 10.5 23.5 Z" fill="#FF5D52" />
+        <path d="M64 7 H96 Q98.4 7 97.6 9.4 L93 17.8 Q92.2 19.5 90.5 19.5 H64 V7 Z" fill="#FF5D52" />
+        <path d="M64 23.5 H89.5 Q92 23.5 91.2 26 L86.6 34.4 Q85.8 36 84 36 H64 V23.5 Z" fill="#FF5D52" />
+      </g>
+      <circle cx="50" cy="22" r="19" fill="#7BA8FF" />
+      <path d="M46.5 16.5 L40.5 22 L46.5 27.5" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M53.5 16.5 L59.5 22 L53.5 27.5" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    <text x="689" y="137" fill="#1F2328" font-size="14" font-weight="600" letter-spacing="-0.2" text-anchor="middle" class="sans">Automate Army</text>
+    <text x="689" y="156" fill="#656D76" font-size="11" text-anchor="middle" class="mono">Colorado, USA · Remote</text>
+  </g>
+</svg>
