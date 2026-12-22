@@ -106,9 +106,7 @@
 
   <g>
     <line x1="34" y1="166" x2="528" y2="166" stroke="#E5E9F0" />
-    <text x="34" y="188" fill="#656D76" font-size="11" class="mono">
-      <tspan fill="#1F2328">Software Engineer</tspan> (01/2026–Present)  ·  Intern (08/2025–01/2026)  ·  Fatec SP
-    </text>
+    <text x="34" y="188" fill="#1F2328" font-size="11.5" letter-spacing="0.4" class="mono">Software Engineer</text>
   </g>
 
   <g class="float-badge">

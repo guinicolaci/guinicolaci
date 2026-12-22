@@ -107,12 +107,10 @@
     <text x="34" y="143" fill="#A0AEC0" font-size="14" font-weight="400" class="sans">Windows desktop tools, e-commerce, and AI automations.</text>
   </g>
 
-  <!-- Subtle bottom experience timeline -->
+  <!-- Subtle bottom role line -->
   <g>
     <line x1="34" y1="166" x2="528" y2="166" stroke="#1E2736" />
-    <text x="34" y="188" fill="#7A89A0" font-size="11" class="mono">
-      <tspan fill="#C9D4E3">Software Engineer</tspan> (01/2026–Present)  ·  Intern (08/2025–01/2026)  ·  Fatec SP
-    </text>
+    <text x="34" y="188" fill="#C9D4E3" font-size="11.5" letter-spacing="0.4" class="mono">Software Engineer</text>
   </g>
 
   <!-- Right column: Automate Army Identity Card -->
