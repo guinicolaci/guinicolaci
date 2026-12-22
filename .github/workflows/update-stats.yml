@@ -1,0 +1,40 @@
+name: Update Profile Language Stats
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-stats:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout profile repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Regenerate Most Used Languages SVG cards
+        env:
+          GITHUB_USERNAME: guinicolaci
+          GH_STATS_TOKEN: ${{ secrets.GH_STATS_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/update-stats.mjs
+
+      - name: Commit updated SVGs if changed
+        run: |
+          if git diff --quiet assets/stack-dark.svg assets/stack-light.svg; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/stack-dark.svg assets/stack-light.svg
+          git commit -m "chore: refresh GitHub language stats"
+          git push
