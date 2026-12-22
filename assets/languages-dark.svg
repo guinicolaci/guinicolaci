@@ -1,0 +1,43 @@
+<svg width="840" height="72" viewBox="0 0 840 72" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Most used languages">
+  <defs>
+    <clipPath id="langBarClip">
+      <rect x="0" y="26" width="840" height="7" rx="3.5" />
+    </clipPath>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    </style>
+  </defs>
+
+  <text x="0" y="13" fill="#E6EDF3" font-size="13" font-weight="600" class="sans">Most used languages</text>
+  <text x="840" y="13" fill="#7D8590" font-size="12" text-anchor="end" class="mono">878 contributions · last 12 months</text>
+
+  <rect x="0" y="26" width="840" height="7" rx="3.5" fill="#21262D" />
+  <g clip-path="url(#langBarClip)">
+    <rect x="0" y="26" width="510" height="7" fill="#3178C6" />
+    <rect x="512" y="26" width="119" height="7" fill="#7C5CFC" />
+    <rect x="633" y="26" width="98" height="7" fill="#DEA584" />
+    <rect x="733" y="26" width="58" height="7" fill="#4B8BBE" />
+    <rect x="793" y="26" width="47" height="7" fill="#D4B44A" />
+  </g>
+
+  <circle cx="4" cy="54" r="3.5" fill="#3178C6" />
+  <text x="15" y="58" fill="#E6EDF3" font-size="12.5" font-weight="500" class="sans">TypeScript</text>
+  <text x="96" y="58" fill="#7D8590" font-size="12" class="mono">61.3%</text>
+
+  <circle cx="172" cy="54" r="3.5" fill="#7C5CFC" />
+  <text x="183" y="58" fill="#E6EDF3" font-size="12.5" font-weight="500" class="sans">HTML &amp; CSS</text>
+  <text x="264" y="58" fill="#7D8590" font-size="12" class="mono">14.3%</text>
+
+  <circle cx="340" cy="54" r="3.5" fill="#DEA584" />
+  <text x="351" y="58" fill="#E6EDF3" font-size="12.5" font-weight="500" class="sans">Rust</text>
+  <text x="389" y="58" fill="#7D8590" font-size="12" class="mono">11.8%</text>
+
+  <circle cx="508" cy="54" r="3.5" fill="#4B8BBE" />
+  <text x="519" y="58" fill="#E6EDF3" font-size="12.5" font-weight="500" class="sans">Python</text>
+  <text x="572" y="58" fill="#7D8590" font-size="12" class="mono">6.9%</text>
+
+  <circle cx="676" cy="54" r="3.5" fill="#D4B44A" />
+  <text x="687" y="58" fill="#E6EDF3" font-size="12.5" font-weight="500" class="sans">JavaScript</text>
+  <text x="768" y="58" fill="#7D8590" font-size="12" class="mono">5.6%</text>
+</svg>

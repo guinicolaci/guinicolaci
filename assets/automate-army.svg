@@ -1,0 +1,17 @@
+<svg width="36" height="16" viewBox="0 0 100 44" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Automate Army">
+  <defs>
+    <mask id="aaCut">
+      <rect x="0" y="0" width="100" height="44" fill="#FFFFFF" />
+      <circle cx="50" cy="22" r="22.5" fill="#000000" />
+    </mask>
+  </defs>
+  <g mask="url(#aaCut)">
+    <path d="M4 7 H36 V19.5 H9.5 Q7.8 19.5 7 17.8 L2.4 9.4 Q1.6 7 4 7 Z" fill="#FF5D52" />
+    <path d="M10.5 23.5 H36 V36 H16 Q14.2 36 13.4 34.4 L8.8 26 Q8 23.5 10.5 23.5 Z" fill="#FF5D52" />
+    <path d="M64 7 H96 Q98.4 7 97.6 9.4 L93 17.8 Q92.2 19.5 90.5 19.5 H64 V7 Z" fill="#FF5D52" />
+    <path d="M64 23.5 H89.5 Q92 23.5 91.2 26 L86.6 34.4 Q85.8 36 84 36 H64 V23.5 Z" fill="#FF5D52" />
+  </g>
+  <circle cx="50" cy="22" r="19" fill="#7BA8FF" />
+  <path d="M46.5 16.5 L40.5 22 L46.5 27.5" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M53.5 16.5 L59.5 22 L53.5 27.5" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

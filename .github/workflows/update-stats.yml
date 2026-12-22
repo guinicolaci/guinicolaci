@@ -1,4 +1,4 @@
-name: Update Profile Language Stats
+name: Update Profile Stats & 3D Relief
 
 on:
   schedule:
@@ -20,7 +20,7 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Regenerate Most Used Languages SVG cards
+      - name: Regenerate Most Used Languages and 3D Contribution SVGs
         env:
           GITHUB_USERNAME: guinicolaci
           GH_STATS_TOKEN: ${{ secrets.GH_STATS_TOKEN }}
@@ -29,12 +29,12 @@ jobs:
 
       - name: Commit updated SVGs if changed
         run: |
-          if git diff --quiet assets/stack-dark.svg assets/stack-light.svg; then
+          if git diff --quiet assets/; then
             echo "No changes to commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/stack-dark.svg assets/stack-light.svg
-          git commit -m "chore: refresh GitHub language stats"
+          git add assets/languages-dark.svg assets/languages-light.svg assets/contrib-3d-dark.svg assets/contrib-3d-light.svg
+          git commit -m "chore: refresh GitHub languages and 3D contribution relief"
           git push

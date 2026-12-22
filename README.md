@@ -1,19 +1,25 @@
-<p align="center">
+### Guilherme Nicolaci
+
+Software Engineer at <a href="https://automatearmy.com"><img src="./assets/automate-army.svg" width="30" align="absmiddle" alt="Automate Army" /></a> **[Automate Army](https://automatearmy.com)** (USA, remote from Brazil).
+
+Building web applications, Windows desktop tools, e-commerce solutions, and AI automations.
+
+**[guinicolaci.com](https://www.guinicolaci.com)** · **[LinkedIn](https://www.linkedin.com/in/guilhermenicolaci)** · **[contato@guinicolaci.com](mailto:contato@guinicolaci.com)**
+
+---
+
+<p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/header-light.svg" />
-    <img alt="Guilherme Nicolaci — Software Engineer at Automate Army" src="./assets/header-dark.svg" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/languages-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/languages-light.svg" />
+    <img alt="Most used languages" src="./assets/languages-dark.svg" width="100%" />
   </picture>
 </p>
 
-<p align="center">
-  <a href="https://www.guinicolaci.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-portfolio-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-portfolio-light.svg" /><img alt="Portfolio — guinicolaci.com" src="./assets/btn-portfolio-dark.svg" width="32%" /></picture></a>&nbsp;&nbsp;<a href="https://www.linkedin.com/in/guilhermenicolaci"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-linkedin-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-linkedin-light.svg" /><img alt="LinkedIn — guilhermenicolaci" src="./assets/btn-linkedin-dark.svg" width="32%" /></picture></a>&nbsp;&nbsp;<a href="mailto:contato@guinicolaci.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-email-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-email-light.svg" /><img alt="Email — contato@guinicolaci.com" src="./assets/btn-email-dark.svg" width="32%" /></picture></a>
-</p>
-
-<p align="center">
+<p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/stack-light.svg" />
-    <img alt="Most Used Languages and Core Stack" src="./assets/stack-dark.svg" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/contrib-3d-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/contrib-3d-light.svg" />
+    <img alt="3D isometric contribution relief" src="./assets/contrib-3d-dark.svg" width="100%" />
   </picture>
 </p>
